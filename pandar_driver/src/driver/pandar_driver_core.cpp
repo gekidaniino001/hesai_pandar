@@ -19,6 +19,7 @@ PandarDriverCore::PandarDriverCore(rclcpp::Node *node)
   frame_id_ = node->declare_parameter("frame_id", "");
 
   pandar_packet_pub_ = node_->create_publisher<pandar_msgs::msg::PandarScan>("pandar_packets", rclcpp::SensorDataQoS());
+  pandar_packet_pub_for_geton_ = node_->create_publisher<pandar_msgs::msg::PandarScan>("pandar_packets_for_geton", rclcpp::SensorDataQoS());
 
 
   if (!pcap_path_.empty()) {
@@ -104,5 +105,6 @@ bool PandarDriverCore::poll(void)
   scan->header.stamp = scan->packets.front().stamp;
   scan->header.frame_id = frame_id_;
   pandar_packet_pub_->publish(*scan);
+  pandar_packet_pub_for_geton_->publish(*scan);
   return true;
 }

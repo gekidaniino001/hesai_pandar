@@ -27,6 +27,7 @@ private:
   std::string pcap_path_;
 
   rclcpp::Publisher<pandar_msgs::msg::PandarScan>::SharedPtr pandar_packet_pub_;
+  rclcpp::Publisher<pandar_msgs::msg::PandarScan>::SharedPtr pandar_packet_pub_for_geton_;
   std::shared_ptr<Input> input_;
   std::shared_ptr<pandar_api::TCPClient> client_;
 
